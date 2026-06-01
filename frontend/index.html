@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>The Harbour Hotel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L29 9V23L16 30L3 23V9L16 2Z" stroke="#B6A39E" stroke-width="2" fill="none"/>
+          <path d="M16 8L23 12V20L16 24L9 20V12L16 8Z" fill="#B6A39E" fill-opacity="0.3"/>
+        </svg>
+        <span>The Harbour</span>
+      </a>
+
+      <div class="nav-links" id="nav-guest">
+        <button class="btn-ghost" onclick="openAuth('login')">Sign In</button>
+        <button class="btn-primary-nav" onclick="openAuth('signup')">Create Account</button>
+      </div>
+      <div class="nav-links hidden" id="nav-user">
+        <span class="user-greeting" id="user-greeting">Hello, Guest</span>
+        <button class="btn-ghost" onclick="openMyBookings()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:5px;vertical-align:middle"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          My Bookings
+        </button>
+        <button class="btn-outline-nav" onclick="logout()">Sign Out</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero">
+    <div class="hero-bg-shapes">
+      <div class="hero-shape hero-shape-1"></div>
+      <div class="hero-shape hero-shape-2"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">A stay like no other</p>
+      <h1 class="hero-title">Discover Your<br/><em>Perfect Room</em></h1>
+      <p class="hero-sub">Curated rooms, seamless booking, unforgettable stays.</p>
+
+      <div class="search-card">
+        <div class="search-field">
+          <label for="search-checkin">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Check-in
+          </label>
+          <input type="date" id="search-checkin" />
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <label for="search-checkout">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Check-out
+          </label>
+          <input type="date" id="search-checkout" />
+        </div>
+        <div class="search-divider"></div>
+        <div class="search-field">
+          <label for="search-guests">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Guests
+          </label>
+          <input type="number" id="search-guests" min="1" max="10" placeholder="Any" />
+        </div>
+        <button class="btn-search" onclick="handleSearch()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Search
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><span id="stat-rooms">—</span><span>Rooms</span></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><span id="stat-categories">—</span><span>Categories</span></div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat"><span id="stat-amenities">—</span><span>Amenities</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════ MAIN ═══════════════════ -->
+  <main class="main-layout">
+
+    <!-- Filter Sidebar -->
+    <aside class="filters-panel">
+      <div class="filters-header">
+        <h3 class="filters-title">Refine Results</h3>
+        <button class="btn-clear-filters" onclick="clearFilters()">Clear all</button>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Category</label>
+        <div class="select-wrap">
+          <select id="filter-category" onchange="applyFilters()">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Max Price / Night</label>
+        <input type="range" class="range-input" id="filter-max-price" min="0" max="1000"
+               value="1000" oninput="updatePriceLabel(this.value)" onchange="applyFilters()" />
+        <div class="range-labels">
+          <span>₹0</span>
+          <span class="range-current" id="price-label">Any</span>
+          <span>₹1000+</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Min Capacity</label>
+        <div class="stepper">
+          <button class="stepper-btn" onclick="changeCapacity(-1)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/></svg>
+          </button>
+          <span id="capacity-value">1</span>
+          <button class="stepper-btn" onclick="changeCapacity(1)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label class="filter-label">Amenities</label>
+        <div id="amenity-filters" class="amenity-filter-list"></div>
+      </div>
+    </aside>
+
+    <!-- Rooms -->
+    <section class="rooms-section" id="rooms-section">
+      <div class="rooms-header">
+        <h2 class="rooms-count" id="rooms-count">Loading rooms…</h2>
+        <div class="sort-wrap">
+          <label class="sort-label">Sort by</label>
+          <div class="select-wrap">
+            <select id="sort-select" onchange="applyFilters()">
+              <option value="room_number">Room number</option>
+              <option value="price_per_night">Price: Low → High</option>
+              <option value="-price_per_night">Price: High → Low</option>
+              <option value="capacity">Capacity</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="rooms-grid" id="rooms-grid">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Finding rooms…</p>
+        </div>
+      </div>
+
+      <div class="pagination" id="pagination"></div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><path d="M16 2L29 9V23L16 30L3 23V9L16 2Z" stroke="#B6A39E" stroke-width="2"/><path d="M16 8L23 12V20L16 24L9 20V12L16 8Z" fill="#B6A39E" fill-opacity="0.3"/></svg>
+          <span>The Harbour Hotel</span>
+        </div>
+        <p>Luxury comfort, unforgettable stays.</p>
+      </div>
+      <div class="footer-right">
+        <p>© 2026 The Harbour Hotel. All rights reserved.</p>
+        <p style="margin-top:0.25rem;color:#948B89;">Built with Django REST Framework</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════ MODAL: AUTH ═══════════════════ -->
+  <div class="overlay hidden" id="auth-overlay" onclick="closeModal('auth-overlay')">
+    <div class="modal auth-modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('auth-overlay')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="login-username" placeholder="your username" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password" />
+        </div>
+        <div class="form-error hidden" id="login-error"></div>
+        <button type="submit" class="btn-modal-submit" id="login-btn">Sign In</button>
+        <p class="auth-switch">No account? <a href="#" onclick="switchAuthTab('signup'); return false">Sign up free</a></p>
+      </form>
+
+      <form id="signup-form" class="hidden" onsubmit="handleSignup(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="signup-firstname" placeholder="Alice" autocomplete="given-name" />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="signup-lastname" placeholder="Smith" autocomplete="family-name" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Username <span class="required">*</span></label>
+          <input type="text" id="signup-username" placeholder="alice_smith" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="signup-email" placeholder="alice@example.com" autocomplete="email" />
+        </div>
+        <div class="form-group">
+          <label>Password <span class="required">*</span></label>
+          <input type="password" id="signup-password" placeholder="min. 8 characters" required autocomplete="new-password" minlength="8" />
+        </div>
+        <div class="form-error hidden" id="signup-error"></div>
+        <button type="submit" class="btn-modal-submit" id="signup-btn">Create Account</button>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="switchAuthTab('login'); return false">Sign in</a></p>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════ MODAL: ROOM DETAIL ═══════════════════ -->
+  <div class="overlay hidden" id="room-overlay" onclick="closeModal('room-overlay')">
+    <div class="modal room-modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('room-overlay')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="room-modal-content"></div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════ MODAL: MY BOOKINGS ═══════════════════ -->
+  <div class="overlay hidden" id="bookings-overlay" onclick="closeModal('bookings-overlay')">
+    <div class="modal bookings-modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('bookings-overlay')" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="bookings-modal-header">
+        <h2 class="modal-title">My Bookings</h2>
+        <p class="modal-subtitle" id="bookings-subtitle"></p>
+      </div>
+      <div id="bookings-list"></div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════ TOAST ═══════════════════ -->
+  <div class="toast hidden" id="toast">
+    <div class="toast-icon" id="toast-icon"></div>
+    <span id="toast-message"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
